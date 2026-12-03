@@ -23,8 +23,8 @@ jiguang-cli doctor --json
 
 ## 文件与发布来源
 
-本仓库根目录的 `SKILL.md` 与 `reference/` 原样来自官方 npm 已发布包 **`@jiguang_organization/cli@0.1.2-beta.2`** 中的 `skills/jiguang-cli/`，保留内容、版本和内部相对路径，不上传 CLI 或 JPush 产品实现源码。根 README 单独维护介绍与导航。
+本仓库根目录的 `SKILL.md` 与 `reference/` 原样来自官方 npm 已发布包 **`@jiguang_organization/cli`** 中的 `skills/jiguang-cli/`，保留内容、版本和内部相对路径，不上传 CLI 或 JPush 产品实现源码。根 README 单独维护介绍与导航。
 
-`0.1.2-beta.2` 是已发布的预发布版本，不表示稳定正式版。运行时与配套 JPush 产品包按同一版本安装，版本记录和下载以 [CLI 官方 npm 包](https://www.npmjs.com/package/@jiguang_organization/cli)及 [JPush 产品包](https://www.npmjs.com/package/@jiguang_organization/product-jpush)为准。
+发行状态以官方 npm 记录为准，带预发布标识的版本不应视为稳定正式版。运行时与配套 JPush 产品包按同一版本安装，版本记录和下载以 [CLI 官方 npm 包](https://www.npmjs.com/package/@jiguang_organization/cli)及 [JPush 产品包](https://www.npmjs.com/package/@jiguang_organization/product-jpush)为准。
 
 Skill 文件存在不代表 CLI 运行时或账号权限已就绪。登录在普通浏览器中明确批准，密码、Cookie 和 token 不进入聊天。软件使用条款以官方安装包内 `LICENSE.md` 为准；公开介绍和分发不等于授予产品源码开源许可。
