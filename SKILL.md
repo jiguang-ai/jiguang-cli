@@ -3,7 +3,7 @@ name: jiguang-cli
 description: 极光命令行工具 jiguang-cli 的权威使用说明。用于安装与升级、登录鉴权、产品包和 Skill 管理及 CLI 故障排查。
 metadata:
   build-target: "release"
-  version: "0.1.2-beta.2"
+  version: "0.1.2"
   keywords: "极光, Jiguang, JPush, jiguang-cli, CLI, Skill 管理"
   aliases: "极光 CLI, jiguang cli"
   category: platform
