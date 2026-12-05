@@ -1,4 +1,4 @@
-# Jiguang CLI
+# 极光 CLI（Jiguang CLI）
 
 极光 CLI 的工具管理 Skill，用于安装、登录授权、升级、产品包和 Skill 管理，以及本地安装故障排查。
 
