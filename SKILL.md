@@ -34,7 +34,7 @@ CLI 路径通过 `jiguang-cli config show --json` 核对当前环境。安装包
 
 - 安装、升级、卸载、登录及环境故障：[安装说明](reference/installation.md)。
 - 查看或修复 Skill 安装：[Skill 管理](reference/installation.md#skill-管理)。
-- 查可用命令：[命令速查](reference/command-map.md)；参数使用对应 `--help` 和 `schema "<命令路径>" --json`。
+- 查可用命令：[命令速查](reference/command-map.md)；参数使用对应 `--help` 和 `schema "<命令路径>" --json`。常用本地管理叶优先读取 `examples` 和具名参数。
 - 解释结果：[执行结果与错误处理](reference/installation.md#执行结果与错误处理)。
 
 ## 执行规则
