@@ -143,7 +143,7 @@ jiguang-cli upgrade --dry-run --json
 jiguang-cli upgrade
 ```
 
-升级先展示版本、来源及影响，用户明确确认后执行；正常升级保留账号与配置。人工终端选择“立即更新”后不重复确认。Agent 使用 --json，升级后重新执行原命令，不自动重复推送。Skill 更新后在新工作流重新加载。
+显式升级可先查看版本、来源及影响，确认后执行。独立安装使用 `runtime.mjs upgrade --check` 生成计划，确认后按本次 approvalHash 升级。更新后在新工作流重新加载 Skill。
 
 卸载使用 `jiguang-cli uninstall --help` 核对组件及保留配置选项；只处理用户指定的 CLI 或 Skill。需要撤销授权先执行 `auth logout`，保留配置时不删除账号或其它 Agent 内容。
 
@@ -169,7 +169,7 @@ jiguang-cli skills install jiguang-skill --json
 
 ### 更新与回滚
 
-安装新版 CLI 按随包版本准备受管 Skill；独立 jiguang-skill 的 `scripts/runtime.mjs upgrade --check` 检查整体更新计划，按授权升级 Skill 与配套运行时；市场来源由原渠道更新。日常提醒不自动安装，无需配置额外更新源。用户明确要求单独更新或回滚时，先用 `skills update --help` / `skills rollback --help` 核对所需参数并执行。商店安装的 Skill 由对应商店更新，不用 CLI 覆盖商店文件。
+正式版默认在在线业务成功后检查并安装同一主次版本的稳定补丁，成功检查缓存 24 小时。使用 `jiguang-cli auto-update disable` 持续关闭，`enable` 恢复，`status` 查看最近结果，`run` 按当前策略执行。独立 Skill 可用 `node "<Skill目录>/scripts/runtime.mjs" auto-update status` 及相同子命令。市场目录由原渠道更新，旧包无完整性依据或安装文件已修改时暂停。新版下次调用生效，重新加载 Skill。
 
 ### 异常处理
 
