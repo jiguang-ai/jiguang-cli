@@ -149,7 +149,7 @@ jiguang-cli upgrade
 
 ## 常见恢复
 
-- `SKILL_BOOTSTRAP_FAILED`：核对当前用户目录可写及具体失败项，按[Skill 管理](#skill-管理)修复；不要反复安装。
+- `SKILL_BOOTSTRAP_FAILED`：Windows 显示 `acl-start-timeout` 时指 PowerShell 权限检查进程尚未就绪，`acl-request-timeout` 指已投递的权限检查未及时完成。请核对当前用户目录及具体失败项，按[Skill 管理](#skill-管理)修复；不要反复安装。
 - `STORAGE_MIGRATION_REQUIRED`：先停止旧 CLI 和后台任务，按错误提示执行 `storage migrate --yes --json`；不要直接删除配置目录。
 - 系统安全库错误：按具体失败阶段检查原生组件、会话和权限；doctor 仅确认模块可加载，不代替实际读写检查，不改用明文保存凭据。
 - Windows 中文 JSON：必要时将终端输入、输出编码设为 UTF-8；输入文件使用 UTF-8，避免 CP936 转换。
@@ -221,3 +221,5 @@ jiguang-cli skills install jiguang-skill --json
 使用私有用户目录，准备新目录时设置 `umask 077`。CLI 数据目录与状态目录需属于当前用户且权限为 0700，状态文件需为 0600；不使用符号链接或多硬链接状态文件。遇到 `AUTH_SESSION_INVALID` 先按 `data.target/localReason` 处理本地目录或文件问题，不把它直接解释为系统安全库不可用。修复权限前先确认路径真实且属于当前用户，不删除授权文件或其它用户的安全库记录。
 
 `AUTH_SECURE_STORE_UNAVAILABLE` 再检查原生组件、D-Bus、默认密钥集合和解锁状态。`doctor` 检查模块可加载与安装完整性，不读取真实凭据或写探针；passed 不表示已解锁、已登录或官网网络可达。网络错误按具体 DNS、连接或超时原因处理，不通过放宽本地安全检查解决。
+
+在线业务结束后投递后台任务。使用 `auto-update status` 查看结果。独立 Skill 私有运行时准备新版时继续使用旧版，有活动业务时保留待切换状态。
