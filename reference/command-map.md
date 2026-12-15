@@ -5,6 +5,10 @@
 | 命令路径 | 说明 | 副作用 | 位置 |
 | --- | --- | --- | --- |
 | `config show` | 显示当前环境与构建目标 | read | local |
+| `auto-update enable` | 开启稳定补丁自动更新 | write | local |
+| `auto-update disable` | 持续关闭自动更新 | write | local |
+| `auto-update status` | 查看自动更新策略及最近结果 | read | local |
+| `auto-update run` | 按当前策略检查并更新 | write | remote |
 | `upgrade` | 检查公开版本或确认后更新同一安装中的CLI及已安装配套包，保留账号与配置 | write | remote |
 | `--version` | 显示 CLI 版本 | read | local |
 | `--help` | 显示命令帮助 | read | local |
