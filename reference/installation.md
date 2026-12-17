@@ -143,13 +143,13 @@ jiguang-cli upgrade --dry-run --json
 jiguang-cli upgrade
 ```
 
-升级先展示版本、来源及影响，用户明确确认后执行；正常升级保留账号与配置。人工终端选择“立即更新”后不重复确认。Agent 使用 --json，升级后重新执行原命令，不自动重复推送。Skill 更新后在新工作流重新加载。
+显式升级可先查看版本、来源及影响，确认后执行。独立安装使用 `runtime.mjs upgrade --check` 生成计划，确认后按本次 approvalHash 升级。更新后在新工作流重新加载 Skill。
 
 卸载使用 `jiguang-cli uninstall --help` 核对组件及保留配置选项；只处理用户指定的 CLI 或 Skill。需要撤销授权先执行 `auth logout`，保留配置时不删除账号或其它 Agent 内容。
 
 ## 常见恢复
 
-- `SKILL_BOOTSTRAP_FAILED`：核对当前用户目录可写及具体失败项，按[Skill 管理](#skill-管理)修复；不要反复安装。
+- `SKILL_BOOTSTRAP_FAILED`：Windows 显示 `acl-start-timeout` 时指 PowerShell 权限检查进程尚未就绪，`acl-request-timeout` 指已投递的权限检查未及时完成。请核对当前用户目录及具体失败项，按[Skill 管理](#skill-管理)修复；不要反复安装。
 - `STORAGE_MIGRATION_REQUIRED`：先停止旧 CLI 和后台任务，按错误提示执行 `storage migrate --yes --json`；不要直接删除配置目录。
 - 系统安全库错误：按具体失败阶段检查原生组件、会话和权限；doctor 仅确认模块可加载，不代替实际读写检查，不改用明文保存凭据。
 - Windows 中文 JSON：必要时将终端输入、输出编码设为 UTF-8；输入文件使用 UTF-8，避免 CP936 转换。
@@ -169,7 +169,7 @@ jiguang-cli skills install jiguang-skill --json
 
 ### 更新与回滚
 
-安装新版 CLI 按随包版本准备受管 Skill；独立 jiguang-skill 的 `scripts/runtime.mjs upgrade --check` 检查整体更新计划，按授权升级 Skill 与配套运行时；市场来源由原渠道更新。日常提醒不自动安装，无需配置额外更新源。用户明确要求单独更新或回滚时，先用 `skills update --help` / `skills rollback --help` 核对所需参数并执行。商店安装的 Skill 由对应商店更新，不用 CLI 覆盖商店文件。
+正式版默认在在线业务成功后检查并安装同一主次版本的稳定补丁，成功检查缓存 24 小时。使用 `jiguang-cli auto-update disable` 持续关闭，`enable` 恢复，`status` 查看最近结果，`run` 按当前策略执行。独立 Skill 可用 `node "<Skill目录>/scripts/runtime.mjs" auto-update status` 及相同子命令。市场目录由原渠道更新，旧包无完整性依据或安装文件已修改时暂停。新版下次调用生效，重新加载 Skill。
 
 ### 异常处理
 
@@ -221,3 +221,5 @@ jiguang-cli skills install jiguang-skill --json
 使用私有用户目录，准备新目录时设置 `umask 077`。CLI 数据目录与状态目录需属于当前用户且权限为 0700，状态文件需为 0600；不使用符号链接或多硬链接状态文件。遇到 `AUTH_SESSION_INVALID` 先按 `data.target/localReason` 处理本地目录或文件问题，不把它直接解释为系统安全库不可用。修复权限前先确认路径真实且属于当前用户，不删除授权文件或其它用户的安全库记录。
 
 `AUTH_SECURE_STORE_UNAVAILABLE` 再检查原生组件、D-Bus、默认密钥集合和解锁状态。`doctor` 检查模块可加载与安装完整性，不读取真实凭据或写探针；passed 不表示已解锁、已登录或官网网络可达。网络错误按具体 DNS、连接或超时原因处理，不通过放宽本地安全检查解决。
+
+在线业务结束后投递后台任务。使用 `auto-update status` 查看结果。独立 Skill 私有运行时准备新版时继续使用旧版，有活动业务时保留待切换状态。

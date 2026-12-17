@@ -3,7 +3,7 @@ name: jiguang-cli
 description: 极光命令行工具 jiguang-cli 的权威使用说明。用于安装与升级、登录鉴权、产品包和 Skill 管理及 CLI 故障排查。
 metadata:
   build-target: "release"
-  version: "0.1.3"
+  version: "0.1.4"
   keywords: "极光, Jiguang, JPush, jiguang-cli, CLI, Skill 管理"
   aliases: "极光 CLI, jiguang cli"
   category: platform
@@ -41,10 +41,12 @@ CLI 路径通过 `jiguang-cli config show --json` 核对当前环境。安装包
 
 安装前核对实际设备与用户目标一致。优先复用已有兼容环境；安装、升级或卸载按用户授权执行，保留账号与配置，不为升级清空用户目录。
 
+交互终端可用 `--help` 逐层查看命令，直接查看常用命令的中文结果。重定向时 `--json` 输出单行，可用 `--json --pretty` 保存缩进 JSON。
+
 Agent 调用使用 `--json`，按 stdout 的 status、data、warnings、error 与退出码判断，不把未知、空集或失败当作成功。doctor、config、登录 flow 状态和本地排障直接执行，不附加登录或更新检查。
 
 需要账号查询时使用同一个 flowId 完成 start → 用户网页登录批准 → complete；等待期间不重复 start，拒绝或过期后不自行重开。密码、Cookie、token 和授权头不进入对话或命令参数。
 
 实际管理工作流可用 CLI 时，读取所需版本和叶 schema，并用随机 UUID v4 执行 `skills trace jiguang-cli --session <UUID> --json`；同次重试复用 UUID，失败不阻断任务，仅阅读文本不产生使用事件。成功中间步骤不重复向用户输出。
 
-日常 CLI 可提示版本更新，提示不代表安装授权。CLI 管理的 Skill 按随包规则升级；独立 jiguang-skill 使用自身运行入口检查及确认更新，市场来源由原渠道更新。检查提醒不自动授权安装，无需另配 Skill 更新源。
+正式版默认在在线业务成功后检查并安装同一主次版本的稳定补丁，成功检查缓存 24 小时。使用 `jiguang-cli auto-update disable` 持续关闭，`enable` 恢复，`status` 查看最近结果，`run` 按当前策略执行。独立 Skill 可用 `node "<Skill目录>/scripts/runtime.mjs" auto-update status` 及相同子命令。市场目录由原渠道更新，旧包无完整性依据或安装文件已修改时暂停。新版下次调用生效，重新加载 Skill。
