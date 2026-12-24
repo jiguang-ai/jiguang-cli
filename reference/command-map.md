@@ -12,7 +12,7 @@
 | `upgrade` | 检查公开版本或确认后更新同一安装中的CLI及已安装配套包，保留账号与配置 | write | remote |
 | `--version` | 显示 CLI 版本 | read | local |
 | `--help` | 显示命令帮助 | read | local |
-| `storage migrate` | 一次性转换旧用户目录；专属Chrome必须完全关闭 | write | local |
+| `storage migrate` | 预检或显式迁移旧用户目录。迁移前停止旧进程并完全关闭专属 Chrome | write | local |
 | `cache status` | 只读查看可清理缓存的数量和体积 | read | local |
 | `cache clean` | 清理受管过期缓存，不删除授权或回滚备份 | write | local |
 | `doctor` | 只读检查 CLI、已安装产品包、Skill 及本地运行依赖是否可用 | read | local |
