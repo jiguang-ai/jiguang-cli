@@ -151,7 +151,7 @@ jiguang-cli upgrade
 
 - `SKILL_BOOTSTRAP_FAILED`：Windows 显示 `acl-start-timeout` 时指 PowerShell 权限检查进程尚未就绪，`acl-request-timeout` 指已投递的权限检查未及时完成。请核对当前用户目录及具体失败项，按[Skill 管理](#skill-管理)修复；不要反复安装。
 - `STORAGE_MIGRATION_REQUIRED`：先停止旧 CLI 和后台任务，按错误提示执行 `storage migrate --yes --json`；不要直接删除配置目录。
-- 系统安全库错误：按具体失败阶段检查原生组件、会话和权限；doctor 仅确认模块可加载，不代替实际读写检查，不改用明文保存凭据。
+- 系统安全库错误：按具体失败阶段检查原生组件、会话和权限；doctor 默认仅确认模块可加载，不代替实际读写检查，不改用明文保存凭据。
 - Windows 中文 JSON：必要时将终端输入、输出编码设为 UTF-8；输入文件使用 UTF-8，避免 CP936 转换。
 
 ## Skill 管理
@@ -204,6 +204,14 @@ jiguang-cli skills install jiguang-skill --json
 | 8 | 网络或远端响应不可验证 | 按具体错误与工作流处理，不复用失败响应；不自动重发推送或消耗额度的查询 |
 | 130/143 | 用户取消或进程终止 | 不报告成功 |
 
+`product install` 通过 npm 下载产品包。`skills install` 和 `skills update` 默认使用本地随包文件，仅指定 `--config` 时访问远端，schema 以 `remoteWhen` 标明该条件。`auth status` 请求超时返回 `REMOTE_TIMEOUT` 和退出码 8，不能据此判断需要重新登录。`cache status` 和 `cache clean --dry-run` 将早于上一分钟的查询时隙计为过期，实际清理也保留当前和上一分钟的时隙。
+
+`jiguang-cli product versions jpush --json` 查询当前 CLI 要求的产品版本、官方最新版本和可安装版本。`jiguang-cli product install jpush --dry-run --json` 联网预检，不安装。正式安装只接受与 CLI 版本一致的产品包。若返回 `PRODUCT_VERSION_UNAVAILABLE`，请核对 `requiredVersion` 和 `latestAvailable`，等待对应版本发布，不要自动降级。
+
+`jiguang-cli product list --fields id,installed --compact --json` 只保留所选数据字段和精简结果。执行前用 `schema` 或 `--help` 核对登录、联网、写入、配额和预览条件。失败时检查 `error.exitCode`、`retryable`、`retryAfter`、`suggestion` 和 `nextAction`。`retryAfter` 以秒计，未知时为 `null`。写操作中断后先核对状态，不自动重放。
+
+`jiguang-cli doctor --json` 默认只读检查本机环境。加 `--credentials` 可核对本地登录记录和系统安全库中的凭据，加 `--network` 可检查官方 npm 源连通性。两项都不验证官网权限。升级中断后用 `auto-update status --json` 和 `doctor --json` 核对状态。回退前用 `upgrade --version <原版本> --dry-run --json` 检查计划，确认后再用 `--yes` 替换 `--dry-run`。Skill 可用 `skills rollback <名称> --json` 恢复保留的上一版。
+
 始终以 JSON 的 `status`、`error.code`、`warnings` 和退出码共同判断，不能只看是否产生 stdout。
 
 宿主 `doctor` 的 `data.result` 对应 passed=0、failed=2、degraded=3；安全库原生模块可加载即通过该安装检查，实际权限在登录时验证。`AUTH_LOGIN_FLOW_INVALID` / `AUTH_LOGIN_FLOW_EXPIRED` 退出 6，需要显式重新 start；complete 返回 awaiting-login 时退出 0，仅表示本次检查完成，不能报告已授权。带 flow 的 status 为 local-record-only，实际授权须用 `auth status` 验证。
@@ -220,6 +228,8 @@ jiguang-cli skills install jiguang-skill --json
 
 使用私有用户目录，准备新目录时设置 `umask 077`。CLI 数据目录与状态目录需属于当前用户且权限为 0700，状态文件需为 0600；不使用符号链接或多硬链接状态文件。遇到 `AUTH_SESSION_INVALID` 先按 `data.target/localReason` 处理本地目录或文件问题，不把它直接解释为系统安全库不可用。修复权限前先确认路径真实且属于当前用户，不删除授权文件或其它用户的安全库记录。
 
-`AUTH_SECURE_STORE_UNAVAILABLE` 再检查原生组件、D-Bus、默认密钥集合和解锁状态。`doctor` 检查模块可加载与安装完整性，不读取真实凭据或写探针；passed 不表示已解锁、已登录或官网网络可达。网络错误按具体 DNS、连接或超时原因处理，不通过放宽本地安全检查解决。
+`AUTH_SECURE_STORE_UNAVAILABLE` 再检查原生组件、D-Bus、默认密钥集合和解锁状态。`doctor` 默认检查模块可加载与安装完整性，不读取真实凭据或写探针；passed 不表示已解锁、已登录或官网网络可达。网络错误按具体 DNS、连接或超时原因处理，不通过放宽本地安全检查解决。
 
 在线业务结束后投递后台任务。使用 `auto-update status` 查看结果。独立 Skill 私有运行时准备新版时继续使用旧版，有活动业务时保留待切换状态。
+
+参数校验失败时按提示修正。executionState 为 unknown 时先核对状态，不要重发写操作。通过 guide product 查看逐级帮助，batch 只支持限定的本地只读查询。doctor --report --json 仅输出脱敏诊断，显式提供 --report ./diagnostics.json 才导出新文件。
